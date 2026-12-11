@@ -1,7 +1,7 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import api from "../services/config";
 
-export const ProductsContext = createContext();
+const ProductsContext = createContext();
 
 const ProductsProvider = ({ children }) => {
   const [products, setProducts] = useState([]);
@@ -21,5 +21,7 @@ const ProductsProvider = ({ children }) => {
     <ProductsContext.Provider value={{ products }}>{children}</ProductsContext.Provider>
   );
 };
+
+export const useProducts = () => useContext(ProductsContext);
 
 export default ProductsProvider;
