@@ -27,21 +27,32 @@ const ProductsPage = () => {
       ) : (
         <section className="flex justify-between gap-x-10 mt-10">
           {/* SideBar */}
-          <aside className="w-1/6">
+          <aside className="w-1/6 space-y-5">
             <form className="relative" onSubmit={searchHandler}>
               <input
                 type="text"
                 placeholder="Search ..."
-                className="bg-white rounded-xl text-md text-slate-600 py-3 px-5 shadow focus:outline-orange-600 focus:outline-2 focus:outline-offset-4"
+                className="bg-white rounded-xl text-md text-slate-600 py-3 pr-3 pl-4 shadow focus:outline-orange-600 focus:outline-2 focus:outline-offset-4"
                 value={search}
                 onChange={(e) => setSearch(e.target.value.toLowerCase().trim())}
               />
-              <button type="submit" className="text-slate-400 absolute top-3 right-0 cursor-pointer">
+              <button type="submit" className="text-slate-400 absolute top-3 right-3 cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
                   <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                 </svg>
               </button>
             </form>
+
+            <div className="bg-white rounded-xl py-3 px-4 w-full shadow">
+              <h3 className="text-slate-600 text-md font-semibold border-b border-gray-200 pb-2">Categories</h3>
+              <ul className="space-y-3 mt-3">
+                <li className="text-sm text-slate-500 cursor-pointer transition-all hover:text-orange-600">All</li>
+                <li className="text-sm text-slate-500 cursor-pointer transition-all hover:text-orange-600">Electronics</li>
+                <li className="text-sm text-slate-500 cursor-pointer transition-all hover:text-orange-600">Jewelery</li>
+                <li className="text-sm text-slate-500 cursor-pointer transition-all hover:text-orange-600">Men's Clothing</li>
+                <li className="text-sm text-slate-500 cursor-pointer transition-all hover:text-orange-600">Women's Clothing</li>
+              </ul>
+            </div>
           </aside>
           <main className="w-5/6">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
