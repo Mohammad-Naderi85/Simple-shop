@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Card from "../components/Card";
 import Loading from "../components/Loading";
 import { useProducts } from "../context/ProductsProvider";
-import { searchProducts } from "../helpers/helper";
+import { filterProducts, searchProducts } from "../helpers/helper";
 
 
 const ProductsPage = () => {
@@ -18,7 +18,8 @@ const ProductsPage = () => {
   }, [products]);
 
   useEffect(() => {
-    const finalProducts = searchProducts(products, query.search);
+    let finalProducts = searchProducts(products, query.search);
+    finalProducts = filterProducts(finalProducts, query.category);
     setDisplayedProducts(finalProducts);
   }, [query]);
 
