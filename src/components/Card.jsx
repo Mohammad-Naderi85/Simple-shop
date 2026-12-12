@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const Card = ({ data }) => {
   return (
-    <article className="bg-white pt-5 pb-4 px-5 shadow rounded-lg relative">
+    <article className="bg-white pt-5 pb-4 px-5 shadow rounded-lg relative flex flex-col justify-between">
       <div className="w-full">
         <Link to={`/products/${data.id}`}>
           <img
