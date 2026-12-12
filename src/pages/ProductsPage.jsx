@@ -1,24 +1,44 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Card from "../components/Card";
 import Loading from "../components/Loading";
 import { useProducts } from "../context/ProductsProvider";
+import { searchProducts } from "../helpers/helper";
 
 
 const ProductsPage = () => {
-  const [search, setSearch] = useState("");
   const products = useProducts();
 
+  const [displayedProducts, setDisplayedProducts] = useState([]);
+  const [search, setSearch] = useState("");
+  const [query, setQuery] = useState({});
+
+
+  useEffect(() => {
+    setDisplayedProducts(products);
+  }, [products]);
+
+  useEffect(() => {
+    const finalProducts = searchProducts(products, query.search);
+    setDisplayedProducts(finalProducts);
+  }, [query]);
 
   const searchHandler = (e) => {
     e.preventDefault();
-    console.log(search);
+    setQuery((query) => ({ ...query, search }));
+  };
+
+  const categoriesHandler = (e) => {
+    if(e.target.tagName !== "LI") return;
+    const category = e.target.innerText.toLowerCase();
+
+    setQuery((query) => ({ ...query, category }));
   };
 
   return (
     <div className="max-w-[1300px] mx-auto px-5 py-10">
       <h1 className="text-center font-bold text-slate-700 text-3xl">Products</h1>
 
-      {!products.length ? (
+      {!displayedProducts.length ? (
           <Loading
             size="96"
             color="#f54a00"
@@ -45,7 +65,7 @@ const ProductsPage = () => {
 
             <div className="bg-white rounded-xl py-3 px-4 w-full shadow">
               <h3 className="text-slate-600 text-md font-semibold border-b border-gray-200 pb-2">Categories</h3>
-              <ul className="space-y-3 mt-3">
+              <ul className="space-y-3 mt-3" onClick={categoriesHandler}>
                 <li className="text-sm text-slate-500 cursor-pointer transition-all hover:text-orange-600">All</li>
                 <li className="text-sm text-slate-500 cursor-pointer transition-all hover:text-orange-600">Electronics</li>
                 <li className="text-sm text-slate-500 cursor-pointer transition-all hover:text-orange-600">Jewelery</li>
@@ -56,7 +76,7 @@ const ProductsPage = () => {
           </aside>
           <main className="w-5/6">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-              {products.map((product) => (
+              {displayedProducts.map((product) => (
                 <Card key={product.id} data={product} />
               ))}
             </div>
