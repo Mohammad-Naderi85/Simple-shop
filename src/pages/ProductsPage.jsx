@@ -2,22 +2,27 @@ import { useEffect, useState } from "react";
 import Card from "../components/Card";
 import Loading from "../components/Loading";
 import { useProducts } from "../context/ProductsProvider";
-import { filterProducts, searchProducts } from "../helpers/helper";
+import { createQueryObject, filterProducts, getInitialQueries, searchProducts } from "../helpers/helper";
+import { useSearchParams } from "react-router-dom";
 
 
 const ProductsPage = () => {
   const products = useProducts();
 
   const [displayedProducts, setDisplayedProducts] = useState([]);
-  const [search, setSearch] = useState("");
   const [query, setQuery] = useState({});
+  const [search, setSearch] = useState("");
 
+  const [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
     setDisplayedProducts(products);
+    setQuery(getInitialQueries(searchParams));
   }, [products]);
 
   useEffect(() => {
+    setSearchParams(query);
+    setSearch(query.search || "");
     let finalProducts = searchProducts(products, query.search);
     finalProducts = filterProducts(finalProducts, query.category);
     setDisplayedProducts(finalProducts);
@@ -25,14 +30,15 @@ const ProductsPage = () => {
 
   const searchHandler = (e) => {
     e.preventDefault();
-    setQuery((query) => ({ ...query, search }));
+    setQuery((query) => createQueryObject(query, { search }));
   };
 
   const categoriesHandler = (e) => {
     if(e.target.tagName !== "LI") return;
     const category = e.target.innerText.toLowerCase();
 
-    setQuery((query) => ({ ...query, category }));
+    setQuery((query) => createQueryObject(query, { category }));
+    console.log(query)
   };
 
   return (
