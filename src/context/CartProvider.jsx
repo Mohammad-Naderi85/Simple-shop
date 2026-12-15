@@ -5,7 +5,7 @@ const CartContext = createContext();
 
 const initialState = {
   selectedItems: [],
-  itemCounter: 0,
+  itemsCounter: 0,
   total: 0,
   checkout: false,
 };
