@@ -32,7 +32,7 @@ const ProductsPage = () => {
   
 
   return (
-    <div className="max-w-[1300px] mx-auto px-5 py-10">
+    <>
       <h1 className="text-center font-bold text-slate-700 text-3xl">Products</h1>
 
       {!displayedProducts.length ? (
@@ -58,7 +58,7 @@ const ProductsPage = () => {
           </main>
         </section>
       )}
-    </div>
+    </>
   );
 };
 
