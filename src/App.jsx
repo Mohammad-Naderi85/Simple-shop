@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import ProductsPage from "./pages/ProductsPage";
-import DetailProductPage from "./pages/DetailProductPage";
+import DetailsProductPage from "./pages/DetailsProductPage";
 import CartPage from "./pages/CartPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProductsProvider from "./context/ProductsProvider";
@@ -16,7 +16,7 @@ const App = () => {
           <Routes>
             <Route index element={<Navigate to="/products" />} />
             <Route path="/products" element={<ProductsPage />} />
-            <Route path="/products/:id" element={<DetailProductPage />} />
+            <Route path="/products/:id" element={<DetailsProductPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/*" element={<NotFoundPage />} />
           </Routes>

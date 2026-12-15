@@ -24,4 +24,10 @@ const ProductsProvider = ({ children }) => {
 
 export const useProducts = () => useContext(ProductsContext);
 
+export const useDetailsProduct = (id) => {
+  const products = useContext(ProductsContext);
+  const result = products.find((product) => product.id === id);
+  return result;
+};
+
 export default ProductsProvider;
