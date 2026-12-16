@@ -21,7 +21,7 @@ const DetailProductPage = () => {
 
   return (
     <div className="max-w-[1300px] mx-auto px-5 py-10">
-      <Link to="/products" className="mb-5 flex items-center gap-x-1.5 text-sm text-slate-500 transition-all hover:text-orange-500">
+      <Link to="/products" className="mb-5 inline-flex items-center gap-x-1.5 text-sm text-slate-500 transition-all hover:text-orange-500">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
           <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
         </svg>

@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
+
 import ProductsPage from "./pages/ProductsPage";
 import DetailsProductPage from "./pages/DetailsProductPage";
 import CartPage from "./pages/CartPage";

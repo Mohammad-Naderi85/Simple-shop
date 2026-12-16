@@ -8,7 +8,9 @@ const Header = () => {
     <header className="bg-white shadow py-5">
       <div className="max-w-[1300px] mx-auto px-5">
         <div className="flex justify-between items-center">
-          <h1 className="text-slate-700 text-3xl font-bold">LOGO</h1>
+          <h1 className="text-slate-700 text-3xl font-bold">
+            <Link to="/">LOGO</Link>
+          </h1>
           <div className="relative">
             <Link
               to="/cart"
