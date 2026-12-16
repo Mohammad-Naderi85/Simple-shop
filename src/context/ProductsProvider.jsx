@@ -10,7 +10,7 @@ const ProductsProvider = ({ children }) => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        setProducts(await api.get("/products"))
+        setProducts(await api.get("/products"));
       } catch (err) {
         toast.error(err.message);
       };

@@ -12,7 +12,7 @@ const SearchBox = ({ setQuery, search, setSearch }) => {
         placeholder="Search ..."
         className="w-full bg-white rounded-xl text-md text-slate-600 py-3 pr-3 pl-4 shadow focus:outline-orange-600 focus:outline-2 focus:outline-offset-4"
         value={search}
-        onChange={(e) => setSearch(e.target.value.toLowerCase().trim())}
+        onChange={(e) => setSearch(e.target.value.toLowerCase())}
       />
       <button
         type="submit"

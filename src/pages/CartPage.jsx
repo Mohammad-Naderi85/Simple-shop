@@ -11,7 +11,6 @@ const CartPage = () => {
 
   return (
     <div className="max-w-[1300px] mx-auto px-5 py-10">
-
       {!state.selectedItems.length ? (
         <div className="flex flex-col justify-center items-center text-center">
           <img src={emptyCart} alt="Empty Cart" />
