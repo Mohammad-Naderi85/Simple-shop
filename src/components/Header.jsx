@@ -3,7 +3,7 @@ import { useCart } from "../context/CartProvider";
 
 const Header = () => {
   const [state] = useCart();
-  console.log(state)
+
   return (
     <header className="bg-white shadow py-5">
       <div className="max-w-[1300px] mx-auto px-5">
