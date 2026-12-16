@@ -1,4 +1,6 @@
 import { createContext, useContext, useReducer } from "react";
+import toast from 'react-hot-toast';
+
 import { sumProducts } from "../helpers/helper";
 
 const CartContext = createContext();
@@ -14,13 +16,14 @@ const reducer = (state, action) => {
   switch (action.type) {
     case "ADD_ITEM":
       if (!state.selectedItems.find((item) => item.id === action.payload.id)) {
-        state.selectedItems.push({ ...action.payload, quantity: 1, })
+        state.selectedItems.push({ ...action.payload, quantity: 1, });
+        toast.success("Product Added Successfully");
       };
 
       return { ...state, ...sumProducts(state.selectedItems), checkout: false, };
     case "REMOVE_ITEM":
       const newSelectedItems = state.selectedItems.filter((item) => item.id !== action.payload.id);
-      
+      toast.success("Product Removed From Cart");
       return { ...state, selectedItems: [...newSelectedItems], ...sumProducts(newSelectedItems) };
     case "INCREASE":
       const increaseIndex = state.selectedItems.findIndex((item) => item.id === action.payload.id);
@@ -33,6 +36,7 @@ const reducer = (state, action) => {
 
       return { ...state, ...sumProducts(state.selectedItems) };
     case "CHECKOUT":
+      toast.success("Your Order Has Been Confirmed Successfully");
       return { selectedItems: [], itemsCounter: 0, total: 0, checkout: true, };
     default:
       throw new Error("Invalid Action !!!");

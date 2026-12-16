@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api from "../services/config";
+import toast from "react-hot-toast";
 
 const ProductsContext = createContext();
 
@@ -11,7 +12,7 @@ const ProductsProvider = ({ children }) => {
       try {
         setProducts(await api.get("/products"))
       } catch (err) {
-        console.log(err.message);
+        toast.error(err.message);
       };
     };
     fetchProducts();
