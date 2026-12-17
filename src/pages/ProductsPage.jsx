@@ -8,7 +8,7 @@ import {
   searchProducts,
 } from "../helpers/helper";
 import { useSearchParams } from "react-router-dom";
-import Sidebar from "../components/SideBar";
+import Sidebar from "../components/Sidebar";
 
 const ProductsPage = () => {
   const products = useProducts();
