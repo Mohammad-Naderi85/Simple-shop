@@ -25,7 +25,7 @@ const ProductsPage = () => {
       setDisplayedProducts(products);
       setQuery(getInitialQueries(searchParams));
       setIsLoading(false);
-    }
+    };
   }, [products]);
 
   useEffect(() => {

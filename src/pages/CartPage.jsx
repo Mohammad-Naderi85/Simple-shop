@@ -48,7 +48,7 @@ const CartPage = () => {
           <div className="flex items-start justify-between gap-x-5">
             <CartSummary state={state} clickHandler={clickHandler} />
             <div className="w-[75%] flex flex-col justify-between bg-white rounded-xl p-5 space-y-5 shadow">
-              {state.selectedItems.map((product) => (
+              {JSON.parse(localStorage.getItem("products")).selectedItems.map((product) => (
                 <BasketCard key={product.id} data={product} clickHandler={clickHandler} />
               ))}
             </div>
