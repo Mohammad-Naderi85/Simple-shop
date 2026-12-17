@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 const NotFoundPage = () => {
   return (
-    <div className="max-w-[1300px] mx-auto px-5 text-center flex flex-col justify-center items-center">
+    <main className="max-w-[1300px] mx-auto px-5 text-center flex flex-col justify-center items-center">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
@@ -26,7 +26,7 @@ const NotFoundPage = () => {
             <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
           </svg>
       </Link>
-    </div>
+    </main>
   );
 };
 

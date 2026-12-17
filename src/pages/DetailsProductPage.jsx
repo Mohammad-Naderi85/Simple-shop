@@ -27,7 +27,7 @@ const DetailProductPage = () => {
         </svg>
         Back To Shop
       </Link>
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-stretch gap-x-5 gap-y-8">
+      <main className="flex flex-col md:flex-row justify-between items-start md:items-stretch gap-x-5 gap-y-8">
         <div className="flex flex-col items-center justify-center w-full md:w-2/5 lg:w-1/5 p-8 bg-white border-2 border-dashed border-orange-600 rounded-xl">
           <img src={product.image} alt={product.title} />
         </div>
@@ -96,7 +96,7 @@ const DetailProductPage = () => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 };
