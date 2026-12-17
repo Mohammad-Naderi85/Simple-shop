@@ -3,7 +3,7 @@ import CategoryFilter from "./CategoryFilter";
 
 const Sidebar = ({ query, setQuery, search, setSearch }) => {
   return (
-    <aside className="w-[22%] space-y-5">
+    <aside className="w-full md:w-[27%] lg:w-[22%] space-y-5">
       <SearchBox
         setQuery={setQuery}
         search={search}

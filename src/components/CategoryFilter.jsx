@@ -9,7 +9,7 @@ const CategoryFilter = ({ query, setQuery }) => {
     setQuery((query) => createQueryObject(query, { category }));
   };
   return (
-    <div className="bg-white rounded-xl py-3 px-4 w-full shadow">
+    <div className="w-full bg-white rounded-xl py-3 px-4 w-full shadow">
       <h3 className="text-slate-600 text-md font-semibold border-b border-gray-200 pb-2">
         Categories
       </h3>

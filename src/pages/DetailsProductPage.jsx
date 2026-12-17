@@ -27,16 +27,16 @@ const DetailProductPage = () => {
         </svg>
         Back To Shop
       </Link>
-      <div className="flex justify-between gap-x-5">
-        <div className="flex flex-col items-center justify-center w-1/5 p-8 bg-white border-2 border-dashed border-orange-600 rounded-xl">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-stretch gap-x-5 gap-y-8">
+        <div className="flex flex-col items-center justify-center w-full md:w-2/5 lg:w-1/5 p-8 bg-white border-2 border-dashed border-orange-600 rounded-xl">
           <img src={product.image} alt={product.title} />
         </div>
-        <div className="w-4/5 flex flex-col justify-between bg-white rounded-xl p-5 space-y-5">
+        <div className="w-full md:w-3/5 lg:w-4/5 flex flex-col justify-between bg-white rounded-xl p-5 space-y-5">
           <div className="space-y-5">
-            <h2 className="text-2xl font-bold text-slate-600">{product.title}</h2>
+            <h1 className="text-xl md:text-2xl font-bold text-slate-600 leading-10">{product.title}</h1>
             <p className="text-slate-500 leading-9">{product.description}</p>
             <div className="flex items-center gap-x-3">
-              <div className="bg-orange-200 text-orange-500 rounded-full py-1 px-3 flex items-center gap-x-1.5">
+              <div className="bg-orange-100 text-orange-500 rounded-full py-1 px-3 flex items-center gap-x-1.5">
                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="size-4">
                   <path d="M5 10H7C9 10 10 9 10 7V5C10 3 9 2 7 2H5C3 2 2 3 2 5V7C2 9 3 10 5 10Z" stroke="#ff6900" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round"/>
                   <path d="M17 10H19C21 10 22 9 22 7V5C22 3 21 2 19 2H17C15 2 14 3 14 5V7C14 9 15 10 17 10Z" stroke="#ff6900" strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round"/>
@@ -46,7 +46,7 @@ const DetailProductPage = () => {
                 {product.category}
               </div>
 
-              <div className="bg-orange-200 text-orange-500 rounded-full py-1 px-3 flex items-center gap-x-1.5">
+              <div className="bg-orange-100 text-orange-500 rounded-full py-1 px-3 flex items-center gap-x-1.5">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />
                 </svg>

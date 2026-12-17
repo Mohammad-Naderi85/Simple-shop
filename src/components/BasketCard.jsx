@@ -2,15 +2,15 @@ import { Link } from "react-router-dom";
 
 const BasketCard = ({ data, clickHandler }) => {
   return (
-    <article className="flex justify-between items-center gap-x-10 border border-gray-200 rounded-xl p-5">
+    <article className="flex flex-col sm:flex-row justify-center sm:justify-between items-center gap-x-10 gap-y-3 border border-gray-200 rounded-xl p-5">
       <Link to={`/products/${data.id}`}>
         <img
           src={data.image}
           alt={data.title}
-          className="w-16 h-16 object-contain"
+          className="w-full w-32 h-32 sm:w-16 sm:h-16 object-contain"
         />
       </Link>
-      <h4 className="text-slate-700 font-semibold text-md line-clamp-1">
+      <h4 className="text-center text-slate-700 font-semibold text-md line-clamp-1">
         <Link to={`/products/${data.id}`}>{data.title}</Link>
       </h4>
       <div className="flex items-center gap-x-4">

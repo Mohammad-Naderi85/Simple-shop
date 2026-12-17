@@ -6,7 +6,7 @@ const SearchBox = ({ setQuery, search, setSearch }) => {
     setQuery((query) => createQueryObject(query, { search }));
   };
   return (
-    <form className="relative" onSubmit={searchHandler}>
+    <form className="relative w-full" onSubmit={searchHandler}>
       <input
         type="text"
         placeholder="Search ..."

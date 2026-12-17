@@ -5,10 +5,10 @@ const Header = () => {
   const [state] = useCart();
 
   return (
-    <header className="bg-white shadow py-5">
+    <header className="bg-white shadow py-3 md:py-5">
       <div className="max-w-[1300px] mx-auto px-5">
         <div className="flex justify-between items-center">
-          <h1 className="text-slate-700 text-3xl font-bold">
+          <h1 className="text-slate-700 text-xl md:text-3xl font-bold">
             <Link to="/">LOGO</Link>
           </h1>
           <div className="relative">

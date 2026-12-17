@@ -38,21 +38,21 @@ const ProductsPage = () => {
 
   return (
     <div className="max-w-[1300px] mx-auto px-5 py-10">
-      <h1 className="text-center font-bold text-slate-700 text-3xl">
+      <h1 className="text-center font-bold text-slate-700 text-2xl md:text-3xl">
         Products
       </h1>
       {isLoading ? (
         <Loading size="96" color="#f54a00" strokeWidth="3" />
       ) : (
         <>
-          <section className="flex justify-between gap-x-10 mt-10">
+          <section className="flex flex-col md:flex-row justify-between gap-x-10 gap-y-10 mt-10">
             <Sidebar
               query={query}
               setQuery={setQuery}
               search={search}
               setSearch={setSearch}
             />
-            <main className="w-[78%]">
+            <main className="w-full md:w-[73%] lg:w-[78%]">
               {displayedProducts.length ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                   {displayedProducts.map((product) => (

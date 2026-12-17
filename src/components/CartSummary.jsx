@@ -1,6 +1,6 @@
 const CartSummary = ({ state, clickHandler }) => {
   return (
-    <div className="w-[25%] px-5 py-4 bg-white rounded-xl shadow">
+    <div className="w-full md:w-[35%] lg:w-[25%] px-5 py-4 bg-white rounded-xl shadow">
       <h2 className="text-slate-700 font-bold text-md line-clamp-1 pb-3 border-b border-dashed border-slate-300">
         Order Summary
       </h2>
