@@ -88,4 +88,4 @@ The checkout functionality is simulated and does not involve real payments or pa
 
 ---
 
-## **### Developed By Mohammad 💙**
+## ** Developed By Mohammad 💙**
